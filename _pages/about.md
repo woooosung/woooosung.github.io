@@ -16,6 +16,14 @@ profile:
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 
+academic_service: |
+  - Reviewer: ICLR (2027), CIKM (2025, 2026), WWW (2026, 2027), WSDM (2026)
+
+teaching_experience: |
+  - Teaching Assistant, Machine Learning, KAIST (2026 Spring, 2025 Spring)
+  - Teaching Assistant, Introduction to Artificial Intelligence, KAIST (2025 Fall)
+  - Tutor, KAIST Cyber Gifted Education Program (Sep 2023 – Aug 2025)
+
 announcements:
   enabled: true # includes a list of news items
   scrollable: true # adds a vertical scroll bar if there are more than 3 news items
