@@ -1,0 +1,12 @@
+# News shown on the about page (newest first is not required: items are sorted by date).
+# Add a new item anywhere with the same two lines. Text supports Markdown (*italic*, **bold**, [link](url)).
+- date: 2026-06-23
+  text: "*One Sequential Recommendation Model Pretrained from Synthetic Priors Predicts Multiple Datasets* has been selected for an oral presentation at KDD 2026."
+- date: 2026-05-16
+  text: "*One Sequential Recommendation Model Pretrained from Synthetic Priors Predicts Multiple Datasets* has been accepted to KDD 2026."
+- date: 2026-04-03
+  text: "*Every Preference Has Its Strength: Injecting Ordinal Semantics into LLM-Based Recommenders* has been accepted to SIGIR 2026."
+- date: 2026-01-26
+  text: "*Learning Posterior Predictive Distributions for Node Classification from Synthetic Graph Priors* has been accepted to ICLR 2026."
+- date: 2025-05-17
+  text: "*Social Bias Benchmark for Generation: A Comparison of Generation and QA-Based Evaluations* has been accepted to Findings of ACL 2025."

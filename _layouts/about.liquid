@@ -10,6 +10,10 @@ layout: default
   .post article .about-list li {
     margin-bottom: 0.4rem;
   }
+  .post article .about-news {
+    max-height: 18rem;
+    overflow-y: auto;
+  }
 </style>
 
 <div class="post">
@@ -52,11 +56,19 @@ layout: default
     <div class="clearfix">{{ content }}</div>
 
     <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2 class="about-section">
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
-      {% include news.liquid limit=true %}
+    {% if page.announcements and page.announcements.enabled and site.data.news %}
+      <h2 class="about-section">news</h2>
+      <div class="news about-news">
+        <table class="table table-sm table-borderless">
+          {% assign news_items = site.data.news | sort: 'date' | reverse %}
+          {% for item in news_items %}
+            <tr>
+              <th scope="row" style="width: 20%">{{ item.date | date: '%b %d, %Y' }}</th>
+              <td>{{ item.text | markdownify | remove: '<p>' | remove: '</p>' }}</td>
+            </tr>
+          {% endfor %}
+        </table>
+      </div>
     {% endif %}
 
     <!-- Latest posts -->
