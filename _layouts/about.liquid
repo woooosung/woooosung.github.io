@@ -10,9 +10,33 @@ layout: default
   .post article .about-list li {
     margin-bottom: 0.4rem;
   }
-  .post article .about-news {
-    max-height: 18rem;
-    overflow-y: auto;
+  @media (min-width: 576px) {
+    .post article .profile {
+      width: 24%;
+    }
+  }
+  .post article .about-news .table {
+    margin-bottom: 0;
+  }
+  .post article .about-news.collapsed .news-earlier {
+    display: none;
+  }
+  .post article .news-toggle {
+    background: none;
+    border: none;
+    padding: 0 0.3rem;
+    margin-top: 0.3rem;
+    color: var(--global-theme-color);
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .post article .news-toggle:hover {
+    text-decoration: underline;
+  }
+  .post article .about-news tr th,
+  .post article .about-news tr td {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
   }
 </style>
 
@@ -58,17 +82,36 @@ layout: default
     <!-- News -->
     {% if page.announcements and page.announcements.enabled and site.data.news %}
       <h2 class="about-section">news</h2>
+      {% assign news_items = site.data.news | sort: 'date' | reverse %}
+      {% assign news_visible = 3 %}
       <div class="news about-news">
         <table class="table table-sm table-borderless">
-          {% assign news_items = site.data.news | sort: 'date' | reverse %}
           {% for item in news_items %}
-            <tr>
+            <tr{% if forloop.index > news_visible %} class="news-earlier"{% endif %}>
               <th scope="row" style="width: 20%">{{ item.date | date: '%b %d, %Y' }}</th>
               <td>{{ item.text | markdownify | remove: '<p>' | remove: '</p>' }}</td>
             </tr>
           {% endfor %}
         </table>
       </div>
+      {% if news_items.size > news_visible %}
+        <button type="button" class="news-toggle" hidden>show earlier news &#9662;</button>
+        <script>
+          /* Collapse news to the first items and let the button show or hide the rest.
+             Without JavaScript, every item stays visible and the button stays hidden. */
+          (function () {
+            var box = document.querySelector('.about-news');
+            var button = document.querySelector('.news-toggle');
+            if (!box || !button) return;
+            box.classList.add('collapsed');
+            button.hidden = false;
+            button.addEventListener('click', function () {
+              var collapsed = box.classList.toggle('collapsed');
+              button.innerHTML = collapsed ? 'show earlier news &#9662;' : 'show less &#9652;';
+            });
+          })();
+        </script>
+      {% endif %}
     {% endif %}
 
     <!-- Latest posts -->

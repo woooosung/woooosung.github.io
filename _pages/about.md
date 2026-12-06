@@ -30,7 +30,7 @@ latest_posts:
 
 I'm Woosung Kang, a Master's student at KAIST advised by Prof. [Noseong Park](https://sites.google.com/view/noseong). I received my B.S. from KAIST with a double major in Computer Science and Chemical & Biomolecular Engineering.
 
-My research interests include recommender systems, graph learning, and foundation models for structured data such as tables, graphs, and user–item interactions.
+My research interests include recommendation systems, graph learning, and foundation models for structured data such as tables, graphs, and user–item interactions.
 
 <p>
   <a href="mailto:wskang@kaist.ac.kr"><i class="fa-solid fa-envelope"></i> Email</a> ·
