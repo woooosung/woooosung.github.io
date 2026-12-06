@@ -1,0 +1,10 @@
+{%- comment -%}
+  Site hook for the theme's bib layout.
+  If a bib entry has `venue` (e.g. "KDD 2026"), show it instead of the full booktitle/journal and date.
+  An optional `venue_note` (e.g. "Oral") is shown after it, highlighted.
+{%- endcomment -%}
+{%- if entry.venue -%}
+  {%- capture entrytype -%}<em>{{ entry.venue }}</em>{%- if entry.venue_note %} <span class="venue-note">({{ entry.venue_note }})</span>{%- endif -%}{%- endcapture -%}
+  {%- assign entrymonth = '' -%}
+  {%- assign entryyear = '' -%}
+{%- endif -%}

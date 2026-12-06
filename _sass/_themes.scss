@@ -228,3 +228,13 @@ body .publications h2.bibliography {
 body .publications ol.bibliography li .abbr abbr div {
   color: #ffffff;
 }
+
+/* Site customization: highlighted note after the short venue name (e.g. "(Oral)"), see _includes/hook/bib.liquid */
+.venue-note {
+  color: var(--global-highlight-color);
+  font-weight: 700;
+  font-style: normal;
+}
+html[data-theme="dark"] .venue-note {
+  color: #ef5350;
+}

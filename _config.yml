@@ -398,6 +398,8 @@ filtered_bibtex_keywords:
     arxiv,
     award,
     award_name,
+    venue,
+    venue_note,
     bibtex_show,
     blog,
     code,
