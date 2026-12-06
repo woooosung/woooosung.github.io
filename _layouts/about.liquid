@@ -1,6 +1,16 @@
 ---
 layout: default
 ---
+<style>
+  .post article h2.about-section {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .post article .about-list li {
+    margin-bottom: 0.4rem;
+  }
+</style>
+
 <div class="post">
   <header class="post-header">
     <h1 class="post-title">
@@ -42,7 +52,7 @@ layout: default
 
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
-      <h2>
+      <h2 class="about-section">
         <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
       </h2>
       {% include news.liquid limit=true %}
@@ -50,7 +60,7 @@ layout: default
 
     <!-- Latest posts -->
     {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>
+      <h2 class="about-section">
         <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
       </h2>
       {% include latest_posts.liquid %}
@@ -58,7 +68,7 @@ layout: default
 
     <!-- Selected papers -->
     {% if page.selected_papers %}
-      <h2>
+      <h2 class="about-section">
         <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
       </h2>
       {% include selected_papers.liquid %}
@@ -66,14 +76,14 @@ layout: default
 
     <!-- Academic service -->
     {% if page.academic_service %}
-      <h2>academic service</h2>
-      {{ page.academic_service | markdownify }}
+      <h2 class="about-section">academic service</h2>
+      <div class="about-list">{{ page.academic_service | markdownify }}</div>
     {% endif %}
 
     <!-- Teaching experience -->
     {% if page.teaching_experience %}
-      <h2>teaching experience</h2>
-      {{ page.teaching_experience | markdownify }}
+      <h2 class="about-section">teaching experience</h2>
+      <div class="about-list">{{ page.teaching_experience | markdownify }}</div>
     {% endif %}
 
     <!-- Social -->
