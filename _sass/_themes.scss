@@ -206,3 +206,25 @@ html[data-theme-setting="light"] {
 #light-toggle:hover .fa-half-sun-moon::after {
   color: var(--global-theme-color);
 }
+
+/* Site customization: show own name in author lists in bold, without underline */
+body .publications ol.bibliography li .author > em {
+  font-weight: 700;
+  border-bottom: none;
+}
+
+/* Site customization: publications page group headings (Preprint, years) left-aligned like about page sections */
+body .publications h2.bibliography {
+  color: var(--global-text-color);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: left;
+  border-top: none;
+  padding-top: 0;
+  margin-top: 2.5rem;
+}
+
+/* Site customization: white text on venue badges that have their own color in _data/venues.yml */
+body .publications ol.bibliography li .abbr abbr div {
+  color: #ffffff;
+}
