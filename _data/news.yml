@@ -1,5 +1,7 @@
 # News shown on the about page (newest first is not required: items are sorted by date).
 # Add a new item anywhere with the same two lines. Text supports Markdown (*italic*, **bold**, [link](url)).
+- date: 2026-12-18
+  text: "3 of my papers have been accepted at ICLR 2027!"
 - date: 2026-06-23
   text: "*One Sequential Recommendation Model Pretrained from Synthetic Priors Predicts Multiple Datasets* has been selected for an oral presentation at KDD 2026."
 - date: 2026-05-16
